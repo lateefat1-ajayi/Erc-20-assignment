@@ -96,4 +96,16 @@ contract Erc20{
         emit Transfer(address(0), account, value);
     }
 
+    function burn(uint256 value) public virtual returns (bool) {
+        address account = msg.sender;
+        require(account != address(0), "invalid sender");
+        require(_balances[account] >= value, "insufficient balance");
+
+        _balances[account] -= value;
+        _totalSupply -= value;
+
+        emit Transfer(account, address(0), value);
+        return true;
+    }
+
 }
